@@ -1,0 +1,106 @@
+@import "@fontsource/rajdhani/500.css";
+@import "@fontsource/rajdhani/600.css";
+@import "@fontsource/rajdhani/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --color-void: #030817;
+  --color-deep: #071231;
+  --color-glow: #38bdf8;
+}
+
+html { color-scheme: dark; }
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(14, 165, 233, 0.14), transparent 70%),
+    var(--color-void);
+  background-attachment: fixed;
+  color: #dbeafe;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* Jendela status */
+.panel {
+  position: relative;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(160deg, rgba(12, 30, 78, 0.82), rgba(4, 12, 36, 0.9));
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.14), inset 0 0 30px rgba(37, 99, 235, 0.14);
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  border-color: #7dd3fc;
+  filter: drop-shadow(0 0 5px #38bdf8);
+}
+.panel::before { top: -2px; left: -2px; border-top: 2px solid; border-left: 2px solid; }
+.panel::after { bottom: -2px; right: -2px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.glow { text-shadow: 0 0 14px rgba(56, 189, 248, 0.85); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 42, 98, 0.7);
+  color: #e0f2fe;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.btn:hover { background: rgba(29, 78, 216, 0.7); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-primary { background: linear-gradient(90deg, #1d4ed8, #0ea5e9); border-color: #7dd3fc; color: white; }
+.btn-primary:hover { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+
+.chip {
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  background: rgba(8, 24, 62, 0.8);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #bfdbfe;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: #0369a1; border-color: #7dd3fc; color: white; box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
+
+.input {
+  width: 100%;
+  min-height: 2.6rem;
+  background: rgba(3, 10, 30, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0 0.85rem;
+  color: #e0f2fe;
+  outline: none;
+}
+.input:focus { border-color: #7dd3fc; box-shadow: 0 0 14px rgba(56, 189, 248, 0.35); }
+
+.skeleton { background: linear-gradient(100deg, #0a1a45 30%, #14327a 50%, #0a1a45 70%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.no-scrollbar::-webkit-scrollbar { display: none; }
